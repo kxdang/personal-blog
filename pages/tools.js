@@ -36,14 +36,9 @@ const sections = [
         url: '/blog/building-budget-tracker',
       },
       {
-        name: 'DeskOS',
-        description:
-          'My own take on Obsidian meets Notion: AI note-taking with visual explainers, backed by a custom MCP server that saves and retrieves notes RAG-style with pgvector. Like the paper agenda we all had in school, just supercharged.',
-      },
-      {
         name: "🧠 Kien's Brain",
         description:
-          'My own unpublished Chrome extension that captures context from my Gemini and Claude chats. I bounce ideas between both, and each one is a walled garden that forgets what the other knows. The extension sends those conversations into the same pgvector store, so it works as one central brain for every AI I use.',
+          'A read-only reader for my Obsidian vault that I can pull up on my phone anywhere. Every day it resurfaces a random note, quizzes me on a random section with active recall, and pairs notes with interactive HTML learners that Claude Code generates with diagrams to explain the concepts. It syncs from my vault every 5 minutes, and my encrypted notes stay encrypted and never show up in it.',
       },
       {
         name: 'Tempo',
