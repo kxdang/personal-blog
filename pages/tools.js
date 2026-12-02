@@ -81,18 +81,13 @@ const sections = [
     emoji: '🎙️',
     title: 'Capturing Ideas',
     intro:
-      'Most of my ideas show up while I am nowhere near a keyboard. Dictation turns scattered thoughts into notes before they evaporate. I type at roughly 80 to 100 words per minute, but with dictation I can get thoughts down at around 150. Once you get used to that speed, going back to typing everything out feels painfully slow.',
+      'Most of my ideas show up while I am nowhere near a keyboard. Dictation turns scattered thoughts into notes before they evaporate. I type at roughly 80 to 100 words per minute, but with dictation I can get thoughts down at around 150. Once you get used to that speed, going back to typing everything out feels painfully slow. I dictate purely offline now, so nothing I say leaves my machine.',
     tools: [
       {
-        name: 'SuperWhisper',
-        description: 'Offline voice dictation for work (privacy-focused)',
-        url: 'https://superwhisper.com',
-      },
-      {
-        name: 'WisprFlow',
+        name: 'VoiceInk',
         description:
-          'Voice-to-text for personal use, turning scattered thoughts into organized notes',
-        url: 'https://wisprflow.com',
+          'My permanent dictation tool. Runs fully offline and locally for privacy. After trying SuperWhisper and Wispr Flow, I stuck with VoiceInk because the pricing and feature set are very close to both.',
+        url: 'https://tryvoiceink.com',
       },
     ],
   },
