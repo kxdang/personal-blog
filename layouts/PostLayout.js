@@ -48,8 +48,9 @@ export default function PostLayout({ frontMatter, authorDetails, next, prev, toc
             className="divide-y divide-gray-200 pb-8 dark:divide-gray-700 xl:grid xl:grid-cols-4 xl:gap-x-6 xl:divide-y-0"
             style={{ gridTemplateRows: 'auto 1fr' }}
           >
-            <div className="hidden xl:block pt-6 xl:pt-11">
-              <div className="sticky top-8 sidebar-nav">
+            {/* spans both grid rows so the sticky sidebar can travel the full post height */}
+            <div className="hidden xl:block xl:row-span-2 pt-6 xl:pt-11">
+              <div className="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto sidebar-nav">
                 {/* Table of Contents */}
                 {toc && toc.length > 0 && (
                   <div className="pb-4">
