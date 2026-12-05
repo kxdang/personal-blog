@@ -75,6 +75,18 @@ const sections = [
         description:
           'I like having Claude Code generate small static apps just for me, plain HTML I open on my phone. My favourite is my travel companion app that helps me plan each day of a trip. Blog post coming soon.',
       },
+      {
+        name: 'Orca (exploring)',
+        description:
+          'Currently exploring for multi-agent workflows. A desktop workspace that runs Claude Code and other agents side by side, each in its own git worktree, and pings me when one finishes or needs my input.',
+        url: 'https://github.com/stablyai/orca',
+      },
+      {
+        name: 'Herdr (exploring)',
+        description:
+          'Currently exploring for multi-agent workflows. A terminal multiplexer built for coding agents that shows at a glance whether each one is working, blocked, or done, and lets agents open panes and hand prompts to each other.',
+        url: 'https://github.com/naaive/herdr',
+      },
     ],
   },
   {
