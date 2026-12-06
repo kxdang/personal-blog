@@ -9,11 +9,28 @@ import ScrollTopAndComment from '@/components/ScrollTopAndComment'
 import readingTimeMax from '@/lib/utils/readingTimeMaxFormatter'
 import formatDate from '@/lib/utils/formatDate'
 import FontSwitch from '@/components/FontSwitch'
+import useActiveHeading from '@/lib/useActiveHeading'
+import { useEffect, useRef } from 'react'
 
 const editUrl = (fileName) => `${siteMetadata.siteRepo}/blob/master/data/blog/${fileName}`
 
 export default function PostLayout({ frontMatter, authorDetails, next, prev, toc, children }) {
   const { slug, fileName, date, title, tags, readingTime } = frontMatter
+  const sidebarRef = useRef(null)
+  const tocListRef = useRef(null)
+  const activeIndex = useActiveHeading(toc, tocListRef)
+
+  // keep the current entry visible when the sidebar scrolls on its own
+  useEffect(() => {
+    const sidebar = sidebarRef.current
+    const link =
+      activeIndex >= 0 && tocListRef.current?.querySelectorAll(':scope > li')[activeIndex]
+    if (!sidebar || !link) return
+    const s = sidebar.getBoundingClientRect()
+    const l = link.getBoundingClientRect()
+    if (l.top < s.top) sidebar.scrollTop -= s.top - l.top + 8
+    else if (l.bottom > s.bottom) sidebar.scrollTop += l.bottom - s.bottom + 8
+  }, [activeIndex])
 
   return (
     <SectionContainer>
@@ -50,7 +67,10 @@ export default function PostLayout({ frontMatter, authorDetails, next, prev, toc
           >
             {/* spans both grid rows so the sticky sidebar can travel the full post height */}
             <div className="hidden xl:block xl:row-span-2 pt-6 xl:pt-11">
-              <div className="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto sidebar-nav">
+              <div
+                ref={sidebarRef}
+                className="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto sidebar-nav"
+              >
                 {/* Table of Contents */}
                 {toc && toc.length > 0 && (
                   <div className="pb-4">
@@ -58,21 +78,43 @@ export default function PostLayout({ frontMatter, authorDetails, next, prev, toc
                       On this page
                     </h2>
                     <nav>
-                      <ul className="border-l border-gray-200 dark:border-gray-700">
-                        {toc.map((heading) => (
-                          <li key={heading.url}>
-                            <a
-                              href={heading.url}
-                              className={`block border-l-2 border-transparent py-0.5 hover:border-primary-500 hover:text-primary-500 dark:hover:text-primary-400 transition-colors line-clamp-2 ${
-                                heading.depth <= 2
-                                  ? 'pl-3 text-xs font-medium text-gray-600 dark:text-gray-400'
-                                  : 'pl-6 text-[11px] text-gray-400 dark:text-gray-500'
-                              }`}
-                            >
-                              {heading.value}
-                            </a>
-                          </li>
-                        ))}
+                      <ul
+                        ref={tocListRef}
+                        className="relative border-l border-gray-200 dark:border-gray-700"
+                      >
+                        {/* reading progress: fills the track down to where the reader is */}
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -left-px top-0 w-0.5 rounded-full bg-primary-500 shadow-[0_0_8px_1px_theme(colors.primary.500)] transition-[height] duration-150 ease-out dark:bg-primary-400 dark:shadow-[0_0_10px_1px_theme(colors.primary.400)]"
+                          style={{ height: 'var(--toc-progress, 0px)' }}
+                        />
+                        {toc.map((heading, i) => {
+                          const isActive = i === activeIndex
+                          const isRead = i < activeIndex
+                          return (
+                            <li key={heading.url}>
+                              <a
+                                href={heading.url}
+                                aria-current={isActive ? 'location' : undefined}
+                                className={`block py-0.5 hover:text-primary-500 dark:hover:text-primary-400 transition-colors duration-300 line-clamp-2 ${
+                                  heading.depth <= 2
+                                    ? 'toc-top pl-3 text-xs font-medium'
+                                    : 'pl-6 text-[11px]'
+                                } ${
+                                  isActive
+                                    ? 'text-primary-500 dark:text-primary-400'
+                                    : isRead
+                                    ? 'text-gray-800 dark:text-gray-200'
+                                    : heading.depth <= 2
+                                    ? 'text-gray-600 dark:text-gray-400'
+                                    : 'text-gray-400 dark:text-gray-500'
+                                }`}
+                              >
+                                {heading.value}
+                              </a>
+                            </li>
+                          )
+                        })}
                       </ul>
                     </nav>
                   </div>

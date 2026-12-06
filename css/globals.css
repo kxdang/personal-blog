@@ -268,6 +268,11 @@ main article {
   font-size: 12.6px !important;
 }
 
+/* top-level TOC entries keep the mono face whatever their reading-progress colour */
+.sidebar-nav a.toc-top {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
 .sidebar-nav h2 {
   font-family: 'IBM Plex Mono', monospace !important;
   font-size: 9.9px !important;
