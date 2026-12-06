@@ -75,17 +75,31 @@ const sections = [
         description:
           'I like having Claude Code generate small static apps just for me, plain HTML I open on my phone. My favourite is my travel companion app that helps me plan each day of a trip. Blog post coming soon.',
       },
+    ],
+  },
+  {
+    emoji: '🧪',
+    title: 'Currently Trying',
+    intro:
+      'cmux is still my daily driver, but running several agents at once has become the bottleneck, and a wave of new tools is built for exactly that. I am trying these three side by side to see which one earns a permanent spot. Whichever wins, I will write up what I learned.',
+    tools: [
       {
-        name: 'Orca (exploring)',
+        name: 'Orca',
         description:
-          'Currently exploring for multi-agent workflows. A desktop workspace that runs Claude Code and other agents side by side, each in its own git worktree, and pings me when one finishes or needs my input.',
+          'A desktop workspace that runs Claude Code and other agents side by side, each in its own git worktree, and pings me when one finishes or needs my input.',
         url: 'https://github.com/stablyai/orca',
       },
       {
-        name: 'Herdr (exploring)',
+        name: 'Herdr',
         description:
-          'Currently exploring for multi-agent workflows. A terminal multiplexer built for coding agents that shows at a glance whether each one is working, blocked, or done, and lets agents open panes and hand prompts to each other.',
+          'A terminal multiplexer built for coding agents. It shows at a glance whether each one is working, blocked, or done, and lets agents open panes and hand prompts to each other.',
         url: 'https://github.com/naaive/herdr',
+      },
+      {
+        name: 'Rex',
+        description:
+          'A modern terminal from the makers of Ghostty that makes every machine feel local. It runs on Mac, iPhone and iPad, so a session on the Mac mini feels like it is running right in front of me.',
+        url: 'https://www.superlogical.com/rex',
       },
     ],
   },
