@@ -1,6 +1,6 @@
 {
   "schema": {
-    "version": { "fullVersion": "2.4.5", "major": "2", "minor": "4", "patch": "5" },
+    "version": { "fullVersion": "2.4.11", "major": "2", "minor": "4", "patch": "11" },
     "meta": { "flags": ["experimentalData"] },
     "collections": [
       {
@@ -155,19 +155,43 @@
                 "label": "Cloudinary Carousel",
                 "fields": [
                   {
-                    "name": "folder",
-                    "label": "Folder",
-                    "type": "string",
-                    "required": true,
-                    "namespace": ["blog", "body", "CloudinaryCarousel", "folder"],
+                    "name": "images",
+                    "label": "Images",
+                    "type": "object",
+                    "list": true,
+                    "ui": {},
+                    "fields": [
+                      {
+                        "name": "src",
+                        "label": "Cloudinary image",
+                        "type": "string",
+                        "required": true,
+                        "namespace": ["blog", "body", "CloudinaryCarousel", "images", "src"]
+                      },
+                      {
+                        "name": "alt",
+                        "label": "Alt text",
+                        "type": "string",
+                        "namespace": ["blog", "body", "CloudinaryCarousel", "images", "alt"]
+                      }
+                    ],
+                    "namespace": ["blog", "body", "CloudinaryCarousel", "images"],
                     "searchable": true,
                     "uid": false
                   },
                   {
-                    "name": "count",
-                    "label": "Image Count",
+                    "name": "maxInlineVh",
+                    "label": "Max height in the post (% of screen)",
                     "type": "number",
-                    "namespace": ["blog", "body", "CloudinaryCarousel", "count"],
+                    "namespace": ["blog", "body", "CloudinaryCarousel", "maxInlineVh"],
+                    "searchable": true,
+                    "uid": false
+                  },
+                  {
+                    "name": "maxModalVh",
+                    "label": "Max height when enlarged (% of screen)",
+                    "type": "number",
+                    "namespace": ["blog", "body", "CloudinaryCarousel", "maxModalVh"],
                     "searchable": true,
                     "uid": false
                   }
@@ -179,28 +203,10 @@
                 "label": "Table of Contents",
                 "fields": [
                   {
-                    "name": "toc",
-                    "label": "TOC",
-                    "type": "object",
-                    "list": true,
-                    "fields": [
-                      {
-                        "name": "value",
-                        "type": "string",
-                        "namespace": ["blog", "body", "TOCInline", "toc", "value"]
-                      },
-                      {
-                        "name": "url",
-                        "type": "string",
-                        "namespace": ["blog", "body", "TOCInline", "toc", "url"]
-                      },
-                      {
-                        "name": "depth",
-                        "type": "number",
-                        "namespace": ["blog", "body", "TOCInline", "toc", "depth"]
-                      }
-                    ],
-                    "namespace": ["blog", "body", "TOCInline", "toc"],
+                    "name": "asDisclosure",
+                    "label": "Collapsible",
+                    "type": "boolean",
+                    "namespace": ["blog", "body", "TOCInline", "asDisclosure"],
                     "searchable": true,
                     "uid": false
                   },
@@ -214,6 +220,215 @@
                   }
                 ],
                 "namespace": ["blog", "body", "TOCInline"]
+              },
+              {
+                "name": "TenKSteps",
+                "label": "10k steps link (2025 steps graph)",
+                "inline": true,
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blog", "body", "TenKSteps", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blog", "body", "TenKSteps"]
+              },
+              {
+                "name": "PomodoroChartApril",
+                "label": "Pomodoro chart: April 2020",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blog", "body", "PomodoroChartApril", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blog", "body", "PomodoroChartApril"]
+              },
+              {
+                "name": "PomodoroDonutApril",
+                "label": "Pomodoro donut: April 2020",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blog", "body", "PomodoroDonutApril", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blog", "body", "PomodoroDonutApril"]
+              },
+              {
+                "name": "PomodoroChartMay",
+                "label": "Pomodoro chart: May 2020",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blog", "body", "PomodoroChartMay", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blog", "body", "PomodoroChartMay"]
+              },
+              {
+                "name": "PomodoroDonutMay",
+                "label": "Pomodoro donut: May 2020",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blog", "body", "PomodoroDonutMay", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blog", "body", "PomodoroDonutMay"]
+              },
+              {
+                "name": "PomodoroChartJuly",
+                "label": "Pomodoro chart: July 2020",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blog", "body", "PomodoroChartJuly", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blog", "body", "PomodoroChartJuly"]
+              },
+              {
+                "name": "PomodoroDonutJuly",
+                "label": "Pomodoro donut: July 2020",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blog", "body", "PomodoroDonutJuly", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blog", "body", "PomodoroDonutJuly"]
+              },
+              {
+                "name": "PomodoroChartAug",
+                "label": "Pomodoro chart: August 2020",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blog", "body", "PomodoroChartAug", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blog", "body", "PomodoroChartAug"]
+              },
+              {
+                "name": "PomodoroDonutAug",
+                "label": "Pomodoro donut: August 2020",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blog", "body", "PomodoroDonutAug", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blog", "body", "PomodoroDonutAug"]
+              },
+              {
+                "name": "PomodoroChartSept",
+                "label": "Pomodoro chart: September 2020",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blog", "body", "PomodoroChartSept", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blog", "body", "PomodoroChartSept"]
+              },
+              {
+                "name": "PomodoroDonutSept",
+                "label": "Pomodoro donut: September 2020",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blog", "body", "PomodoroDonutSept", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blog", "body", "PomodoroDonutSept"]
+              },
+              {
+                "name": "YearEndSummary2019",
+                "label": "2019 year-end chart",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blog", "body", "YearEndSummary2019", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blog", "body", "YearEndSummary2019"]
+              },
+              {
+                "name": "MayYearSummary",
+                "label": "Pomodoro year summary chart",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blog", "body", "MayYearSummary", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blog", "body", "MayYearSummary"]
               }
             ],
             "namespace": ["blog", "body"],
@@ -376,19 +591,43 @@
                 "label": "Cloudinary Carousel",
                 "fields": [
                   {
-                    "name": "folder",
-                    "label": "Folder",
-                    "type": "string",
-                    "required": true,
-                    "namespace": ["blogMdx", "body", "CloudinaryCarousel", "folder"],
+                    "name": "images",
+                    "label": "Images",
+                    "type": "object",
+                    "list": true,
+                    "ui": {},
+                    "fields": [
+                      {
+                        "name": "src",
+                        "label": "Cloudinary image",
+                        "type": "string",
+                        "required": true,
+                        "namespace": ["blogMdx", "body", "CloudinaryCarousel", "images", "src"]
+                      },
+                      {
+                        "name": "alt",
+                        "label": "Alt text",
+                        "type": "string",
+                        "namespace": ["blogMdx", "body", "CloudinaryCarousel", "images", "alt"]
+                      }
+                    ],
+                    "namespace": ["blogMdx", "body", "CloudinaryCarousel", "images"],
                     "searchable": true,
                     "uid": false
                   },
                   {
-                    "name": "count",
-                    "label": "Image Count",
+                    "name": "maxInlineVh",
+                    "label": "Max height in the post (% of screen)",
                     "type": "number",
-                    "namespace": ["blogMdx", "body", "CloudinaryCarousel", "count"],
+                    "namespace": ["blogMdx", "body", "CloudinaryCarousel", "maxInlineVh"],
+                    "searchable": true,
+                    "uid": false
+                  },
+                  {
+                    "name": "maxModalVh",
+                    "label": "Max height when enlarged (% of screen)",
+                    "type": "number",
+                    "namespace": ["blogMdx", "body", "CloudinaryCarousel", "maxModalVh"],
                     "searchable": true,
                     "uid": false
                   }
@@ -400,28 +639,10 @@
                 "label": "Table of Contents",
                 "fields": [
                   {
-                    "name": "toc",
-                    "label": "TOC",
-                    "type": "object",
-                    "list": true,
-                    "fields": [
-                      {
-                        "name": "value",
-                        "type": "string",
-                        "namespace": ["blogMdx", "body", "TOCInline", "toc", "value"]
-                      },
-                      {
-                        "name": "url",
-                        "type": "string",
-                        "namespace": ["blogMdx", "body", "TOCInline", "toc", "url"]
-                      },
-                      {
-                        "name": "depth",
-                        "type": "number",
-                        "namespace": ["blogMdx", "body", "TOCInline", "toc", "depth"]
-                      }
-                    ],
-                    "namespace": ["blogMdx", "body", "TOCInline", "toc"],
+                    "name": "asDisclosure",
+                    "label": "Collapsible",
+                    "type": "boolean",
+                    "namespace": ["blogMdx", "body", "TOCInline", "asDisclosure"],
                     "searchable": true,
                     "uid": false
                   },
@@ -435,6 +656,215 @@
                   }
                 ],
                 "namespace": ["blogMdx", "body", "TOCInline"]
+              },
+              {
+                "name": "TenKSteps",
+                "label": "10k steps link (2025 steps graph)",
+                "inline": true,
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blogMdx", "body", "TenKSteps", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blogMdx", "body", "TenKSteps"]
+              },
+              {
+                "name": "PomodoroChartApril",
+                "label": "Pomodoro chart: April 2020",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blogMdx", "body", "PomodoroChartApril", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blogMdx", "body", "PomodoroChartApril"]
+              },
+              {
+                "name": "PomodoroDonutApril",
+                "label": "Pomodoro donut: April 2020",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blogMdx", "body", "PomodoroDonutApril", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blogMdx", "body", "PomodoroDonutApril"]
+              },
+              {
+                "name": "PomodoroChartMay",
+                "label": "Pomodoro chart: May 2020",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blogMdx", "body", "PomodoroChartMay", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blogMdx", "body", "PomodoroChartMay"]
+              },
+              {
+                "name": "PomodoroDonutMay",
+                "label": "Pomodoro donut: May 2020",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blogMdx", "body", "PomodoroDonutMay", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blogMdx", "body", "PomodoroDonutMay"]
+              },
+              {
+                "name": "PomodoroChartJuly",
+                "label": "Pomodoro chart: July 2020",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blogMdx", "body", "PomodoroChartJuly", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blogMdx", "body", "PomodoroChartJuly"]
+              },
+              {
+                "name": "PomodoroDonutJuly",
+                "label": "Pomodoro donut: July 2020",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blogMdx", "body", "PomodoroDonutJuly", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blogMdx", "body", "PomodoroDonutJuly"]
+              },
+              {
+                "name": "PomodoroChartAug",
+                "label": "Pomodoro chart: August 2020",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blogMdx", "body", "PomodoroChartAug", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blogMdx", "body", "PomodoroChartAug"]
+              },
+              {
+                "name": "PomodoroDonutAug",
+                "label": "Pomodoro donut: August 2020",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blogMdx", "body", "PomodoroDonutAug", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blogMdx", "body", "PomodoroDonutAug"]
+              },
+              {
+                "name": "PomodoroChartSept",
+                "label": "Pomodoro chart: September 2020",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blogMdx", "body", "PomodoroChartSept", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blogMdx", "body", "PomodoroChartSept"]
+              },
+              {
+                "name": "PomodoroDonutSept",
+                "label": "Pomodoro donut: September 2020",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blogMdx", "body", "PomodoroDonutSept", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blogMdx", "body", "PomodoroDonutSept"]
+              },
+              {
+                "name": "YearEndSummary2019",
+                "label": "2019 year-end chart",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blogMdx", "body", "YearEndSummary2019", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blogMdx", "body", "YearEndSummary2019"]
+              },
+              {
+                "name": "MayYearSummary",
+                "label": "Pomodoro year summary chart",
+                "fields": [
+                  {
+                    "name": "note",
+                    "label": "Note",
+                    "type": "string",
+                    "ui": { "component": "hidden" },
+                    "namespace": ["blogMdx", "body", "MayYearSummary", "note"],
+                    "searchable": true,
+                    "uid": false
+                  }
+                ],
+                "namespace": ["blogMdx", "body", "MayYearSummary"]
               }
             ],
             "namespace": ["blogMdx", "body"],
@@ -1597,6 +2027,22 @@
       },
       {
         "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogBodyCloudinaryCarouselImagesFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "src" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "alt" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
         "name": { "kind": "Name", "value": "NumberFilter" },
         "fields": [
           {
@@ -1645,33 +2091,20 @@
         "fields": [
           {
             "kind": "InputValueDefinition",
-            "name": { "kind": "Name", "value": "folder" },
-            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+            "name": { "kind": "Name", "value": "images" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogBodyCloudinaryCarouselImagesFilter" }
+            }
           },
           {
             "kind": "InputValueDefinition",
-            "name": { "kind": "Name", "value": "count" },
+            "name": { "kind": "Name", "value": "maxInlineVh" },
             "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "NumberFilter" } }
-          }
-        ]
-      },
-      {
-        "kind": "InputObjectTypeDefinition",
-        "name": { "kind": "Name", "value": "BlogBodyTOCInlineTocFilter" },
-        "fields": [
-          {
-            "kind": "InputValueDefinition",
-            "name": { "kind": "Name", "value": "value" },
-            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
           },
           {
             "kind": "InputValueDefinition",
-            "name": { "kind": "Name", "value": "url" },
-            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
-          },
-          {
-            "kind": "InputValueDefinition",
-            "name": { "kind": "Name", "value": "depth" },
+            "name": { "kind": "Name", "value": "maxModalVh" },
             "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "NumberFilter" } }
           }
         ]
@@ -1682,15 +2115,155 @@
         "fields": [
           {
             "kind": "InputValueDefinition",
-            "name": { "kind": "Name", "value": "toc" },
-            "type": {
-              "kind": "NamedType",
-              "name": { "kind": "Name", "value": "BlogBodyTOCInlineTocFilter" }
-            }
+            "name": { "kind": "Name", "value": "asDisclosure" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "BooleanFilter" } }
           },
           {
             "kind": "InputValueDefinition",
             "name": { "kind": "Name", "value": "exclude" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogBodyTenKStepsFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogBodyPomodoroChartAprilFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogBodyPomodoroDonutAprilFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogBodyPomodoroChartMayFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogBodyPomodoroDonutMayFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogBodyPomodoroChartJulyFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogBodyPomodoroDonutJulyFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogBodyPomodoroChartAugFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogBodyPomodoroDonutAugFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogBodyPomodoroChartSeptFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogBodyPomodoroDonutSeptFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogBodyYearEndSummary2019Filter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogBodyMayYearSummaryFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
             "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
           }
         ]
@@ -1713,6 +2286,110 @@
             "type": {
               "kind": "NamedType",
               "name": { "kind": "Name", "value": "BlogBodyTOCInlineFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "TenKSteps" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogBodyTenKStepsFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "PomodoroChartApril" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogBodyPomodoroChartAprilFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "PomodoroDonutApril" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogBodyPomodoroDonutAprilFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "PomodoroChartMay" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogBodyPomodoroChartMayFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "PomodoroDonutMay" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogBodyPomodoroDonutMayFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "PomodoroChartJuly" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogBodyPomodoroChartJulyFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "PomodoroDonutJuly" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogBodyPomodoroDonutJulyFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "PomodoroChartAug" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogBodyPomodoroChartAugFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "PomodoroDonutAug" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogBodyPomodoroDonutAugFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "PomodoroChartSept" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogBodyPomodoroChartSeptFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "PomodoroDonutSept" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogBodyPomodoroDonutSeptFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "YearEndSummary2019" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogBodyYearEndSummary2019Filter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "MayYearSummary" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogBodyMayYearSummaryFilter" }
             }
           }
         ]
@@ -2004,37 +2681,40 @@
       },
       {
         "kind": "InputObjectTypeDefinition",
-        "name": { "kind": "Name", "value": "BlogMdxBodyCloudinaryCarouselFilter" },
+        "name": { "kind": "Name", "value": "BlogMdxBodyCloudinaryCarouselImagesFilter" },
         "fields": [
           {
             "kind": "InputValueDefinition",
-            "name": { "kind": "Name", "value": "folder" },
+            "name": { "kind": "Name", "value": "src" },
             "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
           },
           {
             "kind": "InputValueDefinition",
-            "name": { "kind": "Name", "value": "count" },
-            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "NumberFilter" } }
+            "name": { "kind": "Name", "value": "alt" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
           }
         ]
       },
       {
         "kind": "InputObjectTypeDefinition",
-        "name": { "kind": "Name", "value": "BlogMdxBodyTOCInlineTocFilter" },
+        "name": { "kind": "Name", "value": "BlogMdxBodyCloudinaryCarouselFilter" },
         "fields": [
           {
             "kind": "InputValueDefinition",
-            "name": { "kind": "Name", "value": "value" },
-            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+            "name": { "kind": "Name", "value": "images" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogMdxBodyCloudinaryCarouselImagesFilter" }
+            }
           },
           {
             "kind": "InputValueDefinition",
-            "name": { "kind": "Name", "value": "url" },
-            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+            "name": { "kind": "Name", "value": "maxInlineVh" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "NumberFilter" } }
           },
           {
             "kind": "InputValueDefinition",
-            "name": { "kind": "Name", "value": "depth" },
+            "name": { "kind": "Name", "value": "maxModalVh" },
             "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "NumberFilter" } }
           }
         ]
@@ -2045,15 +2725,155 @@
         "fields": [
           {
             "kind": "InputValueDefinition",
-            "name": { "kind": "Name", "value": "toc" },
-            "type": {
-              "kind": "NamedType",
-              "name": { "kind": "Name", "value": "BlogMdxBodyTOCInlineTocFilter" }
-            }
+            "name": { "kind": "Name", "value": "asDisclosure" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "BooleanFilter" } }
           },
           {
             "kind": "InputValueDefinition",
             "name": { "kind": "Name", "value": "exclude" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogMdxBodyTenKStepsFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogMdxBodyPomodoroChartAprilFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogMdxBodyPomodoroDonutAprilFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogMdxBodyPomodoroChartMayFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogMdxBodyPomodoroDonutMayFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogMdxBodyPomodoroChartJulyFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogMdxBodyPomodoroDonutJulyFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogMdxBodyPomodoroChartAugFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogMdxBodyPomodoroDonutAugFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogMdxBodyPomodoroChartSeptFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogMdxBodyPomodoroDonutSeptFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogMdxBodyYearEndSummary2019Filter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
+            "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
+          }
+        ]
+      },
+      {
+        "kind": "InputObjectTypeDefinition",
+        "name": { "kind": "Name", "value": "BlogMdxBodyMayYearSummaryFilter" },
+        "fields": [
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "note" },
             "type": { "kind": "NamedType", "name": { "kind": "Name", "value": "StringFilter" } }
           }
         ]
@@ -2076,6 +2896,110 @@
             "type": {
               "kind": "NamedType",
               "name": { "kind": "Name", "value": "BlogMdxBodyTOCInlineFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "TenKSteps" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogMdxBodyTenKStepsFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "PomodoroChartApril" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogMdxBodyPomodoroChartAprilFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "PomodoroDonutApril" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogMdxBodyPomodoroDonutAprilFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "PomodoroChartMay" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogMdxBodyPomodoroChartMayFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "PomodoroDonutMay" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogMdxBodyPomodoroDonutMayFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "PomodoroChartJuly" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogMdxBodyPomodoroChartJulyFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "PomodoroDonutJuly" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogMdxBodyPomodoroDonutJulyFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "PomodoroChartAug" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogMdxBodyPomodoroChartAugFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "PomodoroDonutAug" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogMdxBodyPomodoroDonutAugFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "PomodoroChartSept" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogMdxBodyPomodoroChartSeptFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "PomodoroDonutSept" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogMdxBodyPomodoroDonutSeptFilter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "YearEndSummary2019" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogMdxBodyYearEndSummary2019Filter" }
+            }
+          },
+          {
+            "kind": "InputValueDefinition",
+            "name": { "kind": "Name", "value": "MayYearSummary" },
+            "type": {
+              "kind": "NamedType",
+              "name": { "kind": "Name", "value": "BlogMdxBodyMayYearSummaryFilter" }
             }
           }
         ]

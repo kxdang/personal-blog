@@ -127,14 +127,14 @@ To change Explorer > Open Editors: Visible from 9 to 0
   - CMD/Ctrl + B to build or watch the file
   - Exclude .js files by right clicking the folder and adding a settings
 
-    ```json
-    files.exclude: {
-    	**/*.js: true,
-    	**/*.js.map: true,
-    }
+```json
+files.exclude: {
+	**/*.js: true,
+	**/*.js.map: true,
+}
 
-    "**/{*.js, *.js.map}: true (glob expression)
-    ```
+"**/{*.js, *.js.map}: true (glob expression)
+```
 
 4. Extensions:
 
