@@ -13,7 +13,7 @@ slug: year-end-2026
 
 The year is coming to a close, so I'm writing this in November since I know December is a wash for me anyway.
 
-*Edit: Kien from December, turns out it wasn't so much of a wash yet. I found a full-time gig starting next year and finished 1 more book in December.*
+*Edit: Kien from December, turns out it wasn't so much of a wash yet. I found a full-time gig starting next year and finished 2 more books in December.*
 
 ## 🔋 Resting Firmware Update 1.0
 
@@ -62,7 +62,7 @@ Almost an entire month of just being in a new environment really replenished my 
 
 ## 🏆 Highlights and Wins
 
-* 📚 Read *~~14~~* 15 books this year
+* 📚 Read 16 books this year
 * 🌏 Travelled to Asia to visit Hong Kong, Taiwan, and Japan
 * 💼 Got let go from my main job (a highlight? is this even a win? Maybe - it allowed me to focus on improving my health!)
 * 🧘 Diverted all my energy to my well-being and finally trying to resolve my back pain
